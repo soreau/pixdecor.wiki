@@ -1,6 +1,6 @@
 Welcome to the pixdecor wiki!
 
-#### Pix Decoration
+#### Pixdecor
 A highly configurable decorator plugin for Wayfire.
 
 Defined in:
