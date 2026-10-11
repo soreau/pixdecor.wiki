@@ -5,66 +5,39 @@ Welcome to the Pixdecor wiki!
 Pixdecor is a highly configurable window decoration plugin for Wayfire.
 
 Defined in:
-
 - `metadata/pixdecor.xml`
 
 ## Configuration
 
 Pixdecor options are configured in the `[pixdecor]` section of `wayfire.ini`:
-
 ```ini
 [pixdecor]
 option = value
 ```
-
-Options accept different types of values depending on what they control. These include integers, colors, strings, booleans, and Wayfire criteria expressions.
-
-For example:
-
-```ini
-border_size = 2
-maximized_borders = true
-fg_color = 0.25 0.26 0.28 1.0
-ignore_views = (app_id contains "thunar" | app_id contains "firefox")
-```
+Values can be integers, strings, booleans, or criteria expressions.
 
 ## Criteria
-
 Criteria match windows based on their properties.
-
-| Property | Accepted criteria |
-| --- | --- |
-| Title | `title [is\|contains] "<string>"` |
-| App ID | `app_id [is\|contains] "<string>"` |
-| Type | `type is ["toplevel"\|"x-or"\|"unmanaged"\|"background"\|"panel"\|"overlay"\|"unknown"]` |
-| Focusable | `focusable is [true\|false]` |
-| Role | `role is ["TOPLEVEL"\|"UNMANAGED"\|"DESKTOP_ENVIRONMENT"]` |
-| Fullscreen | `fullscreen is [true\|false]` |
-| Activated | `activated is [true\|false]` |
-| Minimized | `minimized is [true\|false]` |
-| Maximized | `maximized is [true\|false]` |
-| Floating | `floating is [true\|false]` |
-| Tiled left | `tiled-left is [true\|false]` |
-| Tiled right | `tiled-right is [true\|false]` |
-| Tiled top | `tiled-top is [true\|false]` |
-| Tiled bottom | `tiled-bottom is [true\|false]` |
-
-Criteria can be combined using parentheses `(...)` and the following logical operators:
-
-| Operator | Meaning |
-| --- | --- |
-| `!` | NOT |
-| `&` | AND |
-| `\|` | OR |
- 
-There is no operator precedence, so parentheses are required when combining more complex expressions.
-```text
-((critA & critB) & critC)
+```
+title [is|contains] "<string>"
+app_id [is|contains] "<string>"
+type is ["toplevel"|"x-or"|"unmanaged"|"background"|"panel"|"overlay"|"unknown"]
+focusable is [true|false]
+role is ["TOPLEVEL"|"UNMANAGED"|"DESKTOP_ENVIRONMENT"]
+fullscreen is [true|false]
+activated is [true|false]
+minimized is [true|false]
+maximized is [true|false]
+floating is [true|false]
+tiled-left is [true|false]
+tiled-right is [true|false]
+tiled-top is [true|false]
+tiled-bottom is [true|false]
 ```
 
-The special values `all` and `none` can also be used:
-- `all` always evaluates to `true`
-- `none` always evaluates to `false`
+These basic criteria can be combined arbitrarily with parenthesis `(...)` and logical operators `!`, `&`, `|`.  
+Note: that to chain three criteria together with a logical and, you need parenthesis because there is no order of the operators (so it will be `((critA & critB) & critC)`).  
+In addition, there are the special values `all` and `none`, which are always evaluated to `true` and `false` respectively.
 
 
 ## Options
@@ -93,10 +66,12 @@ Accepts an RGBA color value. The default is `0.07 0.27 0.5 0.85`
 `pixdecor.ignore_views`  
 Disables window decoration for windows matching the specified criteria  
 Accepts a Wayfire criteria expression. The default is `none`  
+Example: ignore_views = (app_id contains "thunar" | app_id contains "firefox" | app_id contains "alacritty")
 
 `pixdecor.always_decorate`  
 Forces window decoration for windows matching the specified criteria  
 Accepts a Wayfire criteria expression. The default is `none`  
+Example: always_decorate = (title contains "pavucontrol")
 
 ### **Titlebar**
 
