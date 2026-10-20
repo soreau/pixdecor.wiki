@@ -62,7 +62,7 @@ Accepts an RGBA color value. The default is `0.07 0.27 0.5 0.85`
 `ignore_views`  
 Disables window decoration for windows matching the specified criteria  
 Accepts a Wayfire criteria expression. The default is `none`  
-Example: ignore_views = (app_id contains "thunar" | app_id contains "firefox" | app_id contains "alacritty")
+Example: ignore_views = (app_id contains "thunar" | app_id contains "firefox" | app_id is "alacritty")
 
 `always_decorate`  
 Forces window decoration for windows matching the specified criteria  
