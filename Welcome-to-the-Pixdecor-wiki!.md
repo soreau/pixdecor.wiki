@@ -1,7 +1,3 @@
-Welcome to the Pixdecor wiki!
-
-# Pixdecor
-
 Pixdecor is a highly configurable window decoration plugin for Wayfire.
 
 Defined in:
