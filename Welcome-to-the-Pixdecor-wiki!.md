@@ -139,7 +139,7 @@ Accepts an RGBA color value. The default is `0.0 0.0 0.0 0.25`
 ### **Buttons**
 
 `button_layout`  
-Sets the layout of the `minimize`, `maximize`, `close` and `icon' buttons. Use commas to separate buttons and a colon to separate buttons placed on the left from buttons placed on the right.  
+Sets the layout of the `minimize`, `maximize`, `close` and `icon` buttons. Use commas to separate buttons and a colon to separate buttons placed on the left from buttons placed on the right.  
 Accepts a button-layout string. The default is `:minimize,maximize,close`
 To include the app icon on left side of titlebar for example use `icon:minimize,maximize,close`
 
